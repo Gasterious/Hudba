@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Hudebníci - písničky{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'katalog/style.css' %}">
+  </head>
+  <body>
+  <nav>
+    <a href="{% url 'pisen_nova' %}">Všechny písně</a>
+    <a href="{% url 'pisen_upravit' %}">Přidej písěň</a>
+  </nav>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  </body>
+</html>

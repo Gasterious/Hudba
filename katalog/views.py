@@ -13,6 +13,8 @@ def pisen_nova(request, hudebnik_id):
             pisen.hudebnik = hudebnik
             pisen.save()
             return redirect("hudebnik_detail", pk=hudebnik.id)
-        else:
-            form = PisenForm()
-        return render(request, "katalog/pisen_form.html", {"form": form, "hudebnik": hudebnik})
+    else:
+        form = PisenForm()
+    return render(request, "katalog/pisen_form.html", {"form": form, "hudebnik": hudebnik})
+
+def  pisen_upravit()
