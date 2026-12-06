@@ -1,5 +1,5 @@
+from django.core.validators import MinValueValidator
 from django.db import models
-from django.db.models.fields import TextField
 
 
 # Create your models here.
@@ -16,7 +16,7 @@ class Hudebnik(models.Model):
 class Pisen(models.Model):
     class Meta: ordering = ["nazev"]
     nazev = models.CharField(max_length=50)
-    delka = models.PositiveIntegerField()
+    delka = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     rok_vydani = models.IntegerField()
     hudebnik = models.ForeignKey(
         Hudebnik,
@@ -25,3 +25,7 @@ class Pisen(models.Model):
     )
     def __str__(self):
         return self.nazev
+
+    def delka_text(self):
+        minuty, sekundy = divmod(self.delka, 60)
+        return f"{minuty}:{sekundy:02d}"

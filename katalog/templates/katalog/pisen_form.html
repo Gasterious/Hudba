@@ -3,7 +3,7 @@
 {% block title %} {{ action }} píseň {% endblock %}
 
 {% block content %}
-    <h1>{{ action }} píseň</h1>
+    <h1>{{ action }} píseň – {{ hudebnik.jmeno }}</h1>
     <form method="post">
         {% csrf_token %}
         {% for field in form %}
@@ -14,5 +14,6 @@
         {% endfor %}
         <button type="submit">{{ action }}</button>
     </form>
+    <a href="{% url 'hudebnik_detail' hudebnik.pk %}">Zpět na hudebníka</a>
 
 {% endblock %}

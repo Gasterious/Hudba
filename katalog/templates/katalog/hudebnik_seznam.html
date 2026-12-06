@@ -11,7 +11,7 @@
             <p>{{ hudebnik.jmeno }}</p>
             <p>Hlavní žánr: {{ hudebnik.zanr }}</p>
             <p>Rok založení: {{ hudebnik.rok_zalozeni }}</p>
-            <p>Počet písní: {{ hudebnik.popis }}</p>
+            <p>Počet písní: {{ hudebnik.pocet_pisen }}</p>
             <p><a href="{% url 'hudebnik_detail' hudebnik.pk %}">Detail</a></p>
         </div>
     {% empty %}

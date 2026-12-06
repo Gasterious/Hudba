@@ -6,7 +6,7 @@
     <h1>Opravdu smazat hudebníka {{ hudebnik.jmeno }}?</h1>
     <form method="post">
         {% csrf_token %}
-        <button type="submit">Smazat</button>
+        <button type="submit">Smazat {{ hudebnik.jmeno }} a jeho {{ hudebnik.pisne_count }} písní?</button>
     </form>
     <a href="{% url 'hudebnik_seznam' %}">Zpět na seznam</a>
 {% endblock %}

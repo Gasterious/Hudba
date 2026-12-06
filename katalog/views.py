@@ -16,7 +16,7 @@ def pisen_nova(request, hudebnik_id):
             return redirect("hudebnik_detail", pk=hudebnik.id)
     else:
         form = PisenForm()
-    return render(request, "katalog/pisen_form.html", {"form": form, "action": "Nová"})
+    return render(request, "katalog/pisen_form.html", {"form": form, "action": "Nová", "hudebnik": hudebnik})
 
 def hudebnik_novy(request):
     form = HudebnikForm(request.POST or None)
@@ -32,7 +32,7 @@ def  pisen_upravit(request, hudebnik_id, pk):
     if form.is_valid():
         form.save()
         return redirect("hudebnik_detail", pk=hudebnik_id)
-    return render(request, "katalog/pisen_form.html", {"form": form, "action": "Upravit"})
+    return render(request, "katalog/pisen_form.html", {"form": form, "action": "Upravit", "hudebnik": pisen.hudebnik})
 
 def hudebnik_upravit(request, pk):
     hudebnik = get_object_or_404(Hudebnik, pk=pk)
@@ -48,7 +48,7 @@ def hudebnik_detail(request, pk):
     return render(request, "katalog/hudebnik_detail.html", {"hudebnik": hudebnik})
 
 def hudebnik_seznam(request):
-    hudebnici = Hudebnik.objects.all()
+    hudebnici = Hudebnik.objects.annotate(pocet_pisen=Count("pisne"))
     return render(request, "katalog/hudebnik_seznam.html", {"hudebnici": hudebnici})
 
 def hudebnik_smazat(request, pk):
@@ -59,7 +59,7 @@ def hudebnik_smazat(request, pk):
     return render(request, "katalog/hudebnik_smazat.html", {"hudebnik": hudebnik})
 
 def pisen_smazat(request, pk, hudebnik_id):
-    pisen = get_object_or_404(Pisen, pk=pk, id=hudebnik_id)
+    pisen = get_object_or_404(Pisen, pk=pk, hudebnik_id=hudebnik_id)
     if request.method == "POST":
         pisen.delete()
         return redirect("hudebnik_detail", pk=hudebnik_id)
