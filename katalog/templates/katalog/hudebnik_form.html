@@ -1,0 +1,18 @@
+{% extends 'katalog/base.html' %}
+
+{% block title %} {{ action }} hudebníka {% endblock %}
+
+{% block content %}
+    <h1>{{ action }} hudebníka</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div>
+            {{ field.label }}: {{ field }}
+            {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button type="submit">{{ action }}</button>
+    </form>
+
+{% endblock %}

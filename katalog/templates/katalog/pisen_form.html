@@ -1,6 +1,6 @@
 {% extends 'katalog/base.html' %}
 
-{% block title %} {{ actoion }} píseň {% endblock %}
+{% block title %} {{ action }} píseň {% endblock %}
 
 {% block content %}
     <h1>{{ action }} píseň</h1>
@@ -9,8 +9,10 @@
         {% for field in form %}
             <div>
             {{ field.label }}: {{ field }}
+            {{ field.errors }}
             </div>
         {% endfor %}
+        <button type="submit">{{ action }}</button>
     </form>
 
 {% endblock %}
